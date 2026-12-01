@@ -22,7 +22,7 @@ def jp(f,q,k,o,t,c,x,s,d):
   l=S[m][e]
   if l<0 or o>>l&1:continue
   w=1;n=c|1<<m
-  if not k and CR(s,l,k):x.append(f|l<<5|n<<10|1<<42)
+  if CR(s,l,k):x.append(f|l<<5|n<<10|1<<42)
   else:jp(f,l,k,o&~(1<<m),t&~(1<<m),n,x,s,d)
  if not w and c:x.append(f|q<<5|c<<10)
 def gn(B,W,K,s):
@@ -78,7 +78,7 @@ def sr(B,W,K,s,y,p,d,a,b,l):
   c=m>>10&0xFFFFFFFF
   if m==t:z2=1<<30
   elif c:
-   z2=(1<<28)+(100*c.bit_count()+(V-100)*(c&K).bit_count())*16+(1 if m>>42 else 0)
+   z2=(1<<28)+(100*c.bit_count()+(V-100)*(c&K).bit_count())*16+(m>>42)
   elif m>>42:z2=1<<27
   elif m==k0:z2=1<<26
   elif m==k1:z2=(1<<26)-1

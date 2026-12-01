@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/bigD90girth/tiny-checkers-engine/rank.svg)](https://make.fun/c/tiny-checkers-01-run-20261201?ref=kk8gvjx9)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/bigD90girth/tiny-checkers-engine/reward.svg)](https://make.fun/c/tiny-checkers-01-run-20261201?ref=kk8gvjx9)
 
-A checkers engine in 4,035 bytes of Python, written for the
+A checkers engine in 4,013 bytes of Python, written for the
 [make.fun](https://make.fun/c/tiny-checkers-01-run-20261201?ref=kk8gvjx9)
 bounty "The strongest checkers engine in 4 KB of Python" ($250, top 10 paid).
 
@@ -20,22 +20,22 @@ bounty "The strongest checkers engine in 4 KB of Python" ($250, top 10 paid).
   gets the same move, so a replayed trial plays the same games.
 - Plays the env gauntlet through `POST /game`, `/move`, `/resign`.
 
-## Local practice results (kit env, all 7 practice trials)
+## Local practice results (kit env, all 7 practice trials, fixed seed)
 
 | trial | Elo | W/D/L | agent clock |
 |---|---:|---|---:|
-| 0 | 1228 | 6/14/4 | 152 s |
-| 1 | 1209 | 5/13/6 | 149 s |
-| 2 | 1117 | 7/9/8 | 145 s |
-| 3 | 1235 | 3/17/4 | 151 s |
-| 4 | 1208 | 3/17/4 | 162 s |
-| 5 | 1138 | 5/16/3 | 151 s |
-| 6 | 1150 | 5/15/4 | 154 s |
-| **mean** | **1184** | **34/101/33** | **~152 s of 360 s** |
+| 0 | 1228 | 6/14/4 | 143 s |
+| 1 | 1153 | 2/15/7 | 139 s |
+| 2 | 1140 | 3/14/7 | 162 s |
+| 3 | 1199 | 4/15/5 | 150 s |
+| 4 | 1172 | 5/13/6 | 150 s |
+| 5 | 1128 | 5/15/4 | 150 s |
+| 6 | 1158 | 5/11/8 | 162 s |
+| **mean** | **1168** | **30/97/41** | **~151 s of 360 s** |
 
 Worst single move: 0.65 s (limit 10 s). Per level over 168 games:
-depth-6 21W/37D/7L, depth-8 11W/52D/18L, nodes-32k 0W/11D/7L,
-nodes-125k 0W/1D/1L — around the depth-8 rung (1235).
+depth-6 18W/30D/2L, depth-8 11W/51D/30L, nodes-32k 0W/16D/8L,
+nodes-125k 0W/0D/1L, depth-4 1W/0D/0L — around the depth-8 rung (1235).
 
 ## Why this build
 
@@ -49,7 +49,7 @@ clock in ~400 moves and loses the rest on time.
 
 ## Size
 
-- `main.py`: 4,035 bytes (cap 4,096)
+- `main.py`: 4,013 bytes (cap 4,096)
 - Whole snapshot: under 8,192 bytes (see repo)
 
 ## License
