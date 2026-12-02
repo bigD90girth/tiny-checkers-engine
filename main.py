@@ -1,17 +1,13 @@
 import json as j,os,urllib.request as u
-N=16000;V=175;D=64;M=10**5
+N=16000;V=167;D=-92;M=10**5
 S=[[-1]*4 for _ in range(32)]
 for q in range(32):
  a=q>>2;b=(q&3)*2+(a&1)
  for d,(e,f) in enumerate(((1,-1),(1,1),(-1,-1),(-1,1))):
   x,y=a+e,b+f
   if 0<=x<8 and 0<=y<8:S[q][d]=x*4+(y>>1)
-A=[0,2,5,9,14,20,27,0]
-PM=[];PK=[]
-for q in range(32):
- a=q>>2;b=(q&3)*2+(a&1)
- PM.append(A[a]+(4 if 2<=b<=5 and 2<=a<=5 else 0)-(2 if b in(0,7) else 0)+(5 if a==0 else 0))
- PK.append((min(b,7-b)+min(a,7-a))*2-6)
+PM=[-5, 22, 21, 23, -1, 7, 13, -1, 0, 5, 8, 0, -4, 16, 4, 8, 9, 8, 14, 10, 16, 19, 22, 17, 17, 32, 31, 27, 0, 0, 0, -2]
+PK=[-8, -3, 2, 0, -3, 2, 2, 0, -3, 2, 3, 2, 2, 4, 3, 2, 2, 3, 4, 2, 2, 3, 2, -3, 0, 2, 2, -3, 0, 2, -3, -8]
 TT={};KL=[0]*320;HI=[0]*2048;NN=[0];LM=[N];AB=[0]
 CR=lambda s,q,k:not k and(s==0 and q>=28 or s==1 and q<4)
 def jp(f,q,k,o,t,c,x,s,d):
