@@ -1,5 +1,5 @@
 import json as j,os,urllib.request as u
-N=12000;V=175;D=64;M=10**5
+N=16000;V=175;D=64;M=10**5
 S=[[-1]*4 for _ in range(32)]
 for q in range(32):
  a=q>>2;b=(q&3)*2+(a&1)
@@ -25,13 +25,14 @@ def jp(f,q,k,o,t,c,x,s,d):
   if CR(s,l,k):x.append(f|l<<5|n<<10|1<<42)
   else:jp(f,l,k,o&~(1<<m),t&~(1<<m),n,x,s,d)
  if not w and c:x.append(f|q<<5|c<<10)
-def gn(B,W,K,s):
+def gn(B,W,K,s,z=0):
  v=B if s==0 else W;t=W if s==0 else B;o=B|W;c=[]
  m=v
  while m:
   b=m&-m;q=b.bit_length()-1;m^=b;k=K>>q&1
   jp(q,q,k,o^b,t,0,c,s,(0,1,2,3) if k else((0,1) if s==0 else(2,3)))
  if c:return c
+ if z:return c
  m=v
  while m:
   b=m&-m;q=b.bit_length()-1;m^=b;k=K>>q&1
@@ -61,9 +62,8 @@ def sr(B,W,K,s,y,p,d,a,b,l):
  NN[0]+=1
  if NN[0]>=LM[0]:AB[0]=1;return 0
  if y>=40 or l<=0:return 0
- v=gn(B,W,K,s)
- if not v:return-M+p
- if d<=0 and not v[0]>>10:return ev(B,W,K,s)
+ v=gn(B,W,K,s,d<=0)
+ if not v:return-M+p if d>0 else ev(B,W,K,s)
  if d<0:d=0
  k=(B,W,K,s,y,l);e=TT.get(k);t=-1
  if e:
